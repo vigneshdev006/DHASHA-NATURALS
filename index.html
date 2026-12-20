@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHASHA NATURALS — Handmade Skincare &amp; Haircare</title>
+
+  <!-- Google Fonts: Playfair Display & DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Load Tailwind CSS before configuring theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pure: '#FFFFFF',
+              porcelain: '#FAF9F6',
+              alabaster: '#F3F1EC',
+              ink: '#141A16',
+              charcoal: '#2A332D',
+              muted: '#616B64',
+              forest: '#1F3D2B',
+              forestSoft: '#EBF1ED',
+              gold: '#B08D57',
+              goldLight: '#D4B98B',
+              hairline: '#E8E5DF',
+            },
+            fontFamily: {
+              serif: ['"Playfair Display"', 'Georgia', 'serif'],
+              sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            },
+            boxShadow: {
+              soft: '0 18px 45px -18px rgba(20, 26, 22, 0.12)',
+              lift: '0 28px 65px -20px rgba(20, 26, 22, 0.18)',
+              card: '0 4px 20px rgba(20, 26, 22, 0.04)',
+            },
+          },
+        },
+      };
+    }
+  </script>
+
+  <style>
+    :root {
+      --pure: #FFFFFF;
+      --porcelain: #FAF9F6;
+      --ink: #141A16;
+      --forest: #1F3D2B;
+      --gold: #B08D57;
+      --hairline: #E8E5DF;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--pure);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Scroll progress indicator */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 0%;
+      background: linear-gradient(90deg, #1F3D2B, #B08D57);
+      z-index: 120;
+      transition: width 0.1s linear;
+    }
+
+    /* ========================
+       1. LOGO CALLIGRAPHY PRELOADER
+       ======================== */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: #FFFFFF;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s ease;
+    }
+    #preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .logo-ring-draw {
+      stroke-dasharray: 690;
+      stroke-dashoffset: 690;
+      animation: drawRing 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .leaf-stroke-draw {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: drawLeaf 1.1s 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .leaf-fill-fade {
+      opacity: 0;
+      animation: fadeInSoft 0.7s 0.9s ease forwards;
+    }
+    .wordmark-write {
+      clip-path: inset(0 100% 0 0);
+      animation: wipeRight 0.95s 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .h-flourish-draw {
+      stroke-dasharray: 80;
+      stroke-dashoffset: 80;
+      animation: drawRing 0.7s 1.25s ease forwards;
+    }
+    .h-leaf-pop {
+      opacity: 0;
+      transform-origin: 168px 102px;
+      animation: popLeaf 0.5s 1.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .naturals-settle {
+      opacity: 0;
+      letter-spacing: 12px;
+      animation: settleTracking 0.9s 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .loader-shimmer {
+      width: 140px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, #B08D57, transparent);
+      margin-top: 18px;
+      opacity: 0;
+      animation: shimmerSlide 1.3s 1.1s ease-in-out infinite;
+    }
+
+    @keyframes drawRing { to { stroke-dashoffset: 0; } }
+    @keyframes drawLeaf { to { stroke-dashoffset: 0; } }
+    @keyframes fadeInSoft { to { opacity: 1; } }
+    @keyframes wipeRight { to { clip-path: inset(0 0 0 0); } }
+    @keyframes popLeaf {
+      0% { opacity: 0; transform: scale(0.3); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes settleTracking {
+      to { opacity: 1; letter-spacing: 5.5px; }
+    }
+    @keyframes shimmerSlide {
+      0% { opacity: 0.15; transform: scaleX(0.4); }
+      50% { opacity: 1; transform: scaleX(1.1); }
+      100% { opacity: 0.15; transform: scaleX(0.4); }
+    }
+
+    /* ========================
+       2. NAVBAR
+       ======================== */
+    #navbar {
+      transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--hairline);
+      box-shadow: 0 8px 30px -15px rgba(20, 26, 22, 0.12);
+    }
+
+    /* ========================
+       3. RICH SCROLL & STAGGER ANIMATIONS
+       ======================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(44px);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    .clip-reveal {
+      opacity: 0;
+      transform: translateY(48px);
+      clip-path: inset(12% 0 0 0);
+      transition: opacity 0.95s cubic-bezier(0.16, 1, 0.3, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), clip-path 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity, clip-path;
+    }
+    .clip-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+      clip-path: inset(0 0 0 0);
+    }
+
+    /* Hero staggered entrance after preloader (smooth upward rise) */
+    .hero-enter {
+      opacity: 0;
+      transform: translateY(38px);
+      transition: opacity 0.92s cubic-bezier(0.16, 1, 0.3, 1), transform 0.92s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
+    }
+    body.loaded .hero-enter {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-d1 { transition-delay: 0.12s; }
+    .hero-d2 { transition-delay: 0.24s; }
+    .hero-d3 { transition-delay: 0.36s; }
+    .hero-d4 { transition-delay: 0.48s; }
+
+    /* Product card hover polish */
+    .product-card {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 28px 65px -20px rgba(20, 26, 22, 0.18);
+      border-color: rgba(176, 141, 87, 0.45);
+    }
+    .product-card img {
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .product-card:hover img {
+      transform: scale(1.06);
+    }
+
+    /* View fade transition */
+    .view-animate {
+      animation: fadeView 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeView {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Tabular numbers for animated counters (clean sans styling) */
+    .tabular-nums {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    /* Smooth accordion */
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-item.open .accordion-content {
+      max-height: 600px;
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(45deg);
+    }
+    .accordion-icon {
+      transition: transform 0.3s ease;
+    }
+
+    /* Toast notification */
+    #toast {
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-pure text-ink antialiased selection:bg-forest selection:text-pure">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- ========================
+       LOGO CALLIGRAPHY PRELOADER
+       ======================== -->
+  <div id="preloader" aria-label="Loading DHASHA NATURALS">
+    <div class="flex flex-col items-center px-6">
+      <svg id="preloader-logo" viewBox="0 0 240 240" class="w-48 h-48 sm:w-56 sm:h-56" fill="none">
+        <!-- Outer Circular Ring matching logo_2.jpg -->
+        <circle class="logo-ring-draw" cx="120" cy="120" r="108" stroke="#141A16" stroke-width="6.5" stroke-linecap="round" transform="rotate(-90 120 120)" />
+        <!-- 7-Petal Botanical Leaf Emblem -->
+        <g class="leaf-fill-fade" fill="#1F3D2B">
+          <path d="M120 42 C113 56 113 72 120 84 C127 72 127 56 120 42Z" />
+          <path d="M93 58 C95 72 103 82 115 88 C111 74 104 63 93 58Z" />
+          <path d="M147 58 C136 63 129 74 125 88 C137 82 145 72 147 58Z" />
+          <path d="M77 81 C86 89 98 93 111 94 C101 84 90 80 77 81Z" />
+          <path d="M163 81 C150 80 139 84 129 94 C142 93 154 89 163 81Z" />
+          <path d="M98 100 C105 103 112 101 117 97 C110 96 104 97 98 100Z" />
+          <path d="M142 100 C136 97 130 96 123 97 C128 101 135 103 142 100Z" />
+        </g>
+        <path class="leaf-stroke-draw" d="M120 42 C113 56 113 72 120 84 C127 72 127 56 120 42 M93 58 C95 72 103 82 115 88 M147 58 C136 63 129 74 125 88 M77 81 C86 89 98 93 111 94 M163 81 C150 80 139 84 129 94" stroke="#141A16" stroke-width="1.8" stroke-linecap="round" />
+
+        <!-- Exact "DHASHA" Wordmark with Signature Leaf-Flourish on the H -->
+        <g class="wordmark-write">
+          <text x="118" y="138" text-anchor="middle" fill="#141A16" font-family="'Playfair Display', Georgia, serif" font-size="37" font-weight="600" letter-spacing="3.5">DHASHA</text>
+        </g>
+        <!-- Stylized curved leaf-stem flourish rising between H and A -->
+        <path class="h-flourish-draw" d="M148 124 C156 122 162 117 166 109" stroke="#141A16" stroke-width="1.8" stroke-linecap="round" fill="none" />
+        <path class="h-leaf-pop" d="M166 109 C164 103 167 98 171 95 C172 101 170 106 166 109Z" fill="#1F3D2B" />
+
+        <!-- Clean Wide-Tracked "NATURALS" Subtitle -->
+        <text x="120" y="160" text-anchor="middle" fill="#141A16" font-family="'DM Sans', system-ui, sans-serif" font-size="11.5" font-weight="500" class="naturals-settle">NATURALS</text>
+      </svg>
+      <div class="loader-shimmer"></div>
+    </div>
+  </div>
+
+  <!-- ========================
+       STICKY NAVIGATION BAR
+       ======================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo Button -->
+      <button onclick="navigateHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <svg viewBox="0 0 240 240" class="w-11 h-11 shrink-0 transition-transform duration-300 group-hover:scale-105" fill="none">
+          <circle cx="120" cy="120" r="108" stroke="#141A16" stroke-width="8" />
+          <g fill="#1F3D2B">
+            <path d="M120 42 C113 56 113 72 120 84 C127 72 127 56 120 42Z" />
+            <path d="M93 58 C95 72 103 82 115 88 C111 74 104 63 93 58Z" />
+            <path d="M147 58 C136 63 129 74 125 88 C137 82 145 72 147 58Z" />
+            <path d="M77 81 C86 89 98 93 111 94 C101 84 90 80 77 81Z" />
+            <path d="M163 81 C150 80 139 84 129 94 C142 93 154 89 163 81Z" />
+          </g>
+          <text x="118" y="138" text-anchor="middle" fill="#141A16" font-family="'Playfair Display', Georgia, serif" font-size="37" font-weight="600" letter-spacing="3.5">DHASHA</text>
+          <path d="M148 124 C156 122 162 117 166 109" stroke="#141A16" stroke-width="2" stroke-linecap="round" />
+          <path d="M166 109 C164 103 167 98 171 95 C172 101 170 106 166 109Z" fill="#1F3D2B" />
+          <text x="120" y="160" text-anchor="middle" fill="#141A16" font-family="'DM Sans', system-ui, sans-serif" font-size="11.5" font-weight="500" letter-spacing="4">NATURALS</text>
+        </svg>
+        <div class="hidden sm:block">
+          <div class="font-serif text-xl font-semibold tracking-[0.18em] text-ink leading-none">DHASHA</div>
+          <div class="text-[9px] tracking-[0.42em] text-muted uppercase mt-1">Naturals</div>
+        </div>
+      </button>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-medium text-charcoal">
+        <button onclick="navigateHome()" class="hover:text-forest transition-colors">Home</button>
+        <button onclick="scrollToSection('collection')" class="hover:text-forest transition-colors">Collection</button>
+        <button onclick="scrollToSection('ritual')" class="hover:text-forest transition-colors">Rituals</button>
+        <button onclick="scrollToSection('story')" class="hover:text-forest transition-colors">Our Story</button>
+        <button onclick="scrollToSection('journal')" class="hover:text-forest transition-colors">Journal</button>
+      </nav>
+
+      <!-- Right Action + Mobile Menu Trigger -->
+      <div class="flex items-center gap-3">
+        <button onclick="openDMModal('DHASHA NATURALS Collection')" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-forest text-pure text-xs uppercase tracking-[0.18em] font-medium hover:bg-ink transition-colors shadow-soft">
+          DM to Order
+        </button>
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-full border border-hairline text-ink hover:bg-porcelain" aria-label="Toggle menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="hidden md:hidden bg-pure border-b border-hairline px-6 py-5 space-y-4">
+      <button onclick="navigateHome(); toggleMobileMenu();" class="block w-full text-left text-sm uppercase tracking-[0.18em] py-1.5">Home</button>
+      <button onclick="scrollToSection('collection'); toggleMobileMenu();" class="block w-full text-left text-sm uppercase tracking-[0.18em] py-1.5">Collection</button>
+      <button onclick="scrollToSection('ritual'); toggleMobileMenu();" class="block w-full text-left text-sm uppercase tracking-[0.18em] py-1.5">Rituals</button>
+      <button onclick="scrollToSection('story'); toggleMobileMenu();" class="block w-full text-left text-sm uppercase tracking-[0.18em] py-1.5">Our Story</button>
+      <button onclick="scrollToSection('journal'); toggleMobileMenu();" class="block w-full text-left text-sm uppercase tracking-[0.18em] py-1.5">Journal</button>
+      <button onclick="openDMModal('DHASHA NATURALS Collection'); toggleMobileMenu();" class="w-full py-3 rounded-full bg-forest text-pure text-xs uppercase tracking-[0.2em] font-medium">
+        DM to Order on Instagram
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================
+       VIEW 1: HOME PAGE
+       ======================== -->
+  <main id="home-view" class="view-animate">
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 bg-porcelain border-b border-hairline overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <!-- Editorial Copy -->
+        <div class="lg:col-span-6 space-y-7">
+          <div class="hero-enter hero-d1 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-pure border border-hairline text-[11px] uppercase tracking-[0.24em] text-forest font-medium shadow-card">
+            <span class="w-2 h-2 rounded-full bg-gold"></span>
+            Handmade in Chennai &bull; Pan-India Delivery
+          </div>
+
+          <h1 class="hero-enter hero-d2 font-serif text-4xl sm:text-5xl lg:text-6xl font-medium text-ink leading-[1.08] tracking-tight">
+            Botanical rituals crafted for <span class="italic text-forest">radiant skin</span> &amp; living hair.
+          </h1>
+
+          <p class="hero-enter hero-d3 text-base sm:text-lg text-muted leading-relaxed max-w-xl">
+            Small-batch Ayurvedic serums, cold-cured herbal soaps, soothing aloe gels, and cold-pressed hair oils formulated with plant-based actives—never harsh fillers.
+          </p>
+
+          <div class="hero-enter hero-d4 flex flex-wrap items-center gap-4 pt-2">
+            <button onclick="scrollToSection('collection')" class="px-8 py-4 rounded-full bg-forest text-pure text-xs uppercase tracking-[0.2em] font-medium hover:bg-ink transition-all shadow-lift">
+              Explore Collection
+            </button>
+            <button onclick="scrollToSection('story')" class="px-8 py-4 rounded-full bg-pure border border-hairline text-ink text-xs uppercase tracking-[0.2em] font-medium hover:border-forest transition-all">
+              Our Craft Story
+            </button>
+          </div>
+
+          <div class="hero-enter hero-d4 pt-4 flex flex-wrap items-center gap-6 text-xs text-muted border-t border-hairline">
+            <span class="flex items-center gap-2"><strong class="text-ink font-medium">@dhashanaturals2025</strong> Verified</span>
+            <span>100% Plant-Based</span>
+            <span>Zero Parabens &amp; Sulfates</span>
+          </div>
+        </div>
+
+        <!-- Product Hero Photography Composition -->
+        <div class="lg:col-span-6 relative">
+          <div id="hero-parallax" class="grid grid-cols-12 gap-4 items-end transition-transform duration-300 ease-out">
+            <div class="col-span-7 hero-enter hero-d2">
+              <div class="relative rounded-3xl overflow-hidden bg-pure border border-hairline shadow-lift aspect-[4/5] cursor-pointer group" onclick="openProductDetail('kumkumathi-serum')">
+                <img src="https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1000&q=85" alt="Kumkumathi Serum" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"></div>
+                <div class="absolute bottom-5 left-5 right-5 text-pure">
+                  <div class="text-[10px] uppercase tracking-[0.22em] text-goldLight">Signature Elixir</div>
+                  <div class="font-serif text-xl mt-0.5">Kumkumathi Serum</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-span-5 space-y-4 hero-enter hero-d4">
+              <div class="relative rounded-2xl overflow-hidden bg-pure border border-hairline shadow-soft aspect-square cursor-pointer group" onclick="openProductDetail('skin-brightening-soap')">
+                <img src="https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=800&q=85" alt="Skin Brightening Soap" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 text-pure text-xs font-medium">Manjistha Soap</div>
+              </div>
+              <div class="relative rounded-2xl overflow-hidden bg-pure border border-hairline shadow-soft aspect-[4/5] cursor-pointer group" onclick="openProductDetail('rosemary-clove-oil')">
+                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=800&q=85" alt="Rosemary & Clove Hair Growth Oil" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                <div class="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 text-pure text-xs font-medium">Hair Growth Oil</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMATED NUMBERS / COMMUNITY STATS BAND -->
+    <section id="stats-band" class="py-16 sm:py-20 bg-pure border-b border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 text-center">
+          <div class="reveal p-6 rounded-2xl bg-porcelain border border-hairline">
+            <div class="font-sans text-4xl sm:text-5xl lg:text-6xl font-medium text-forest tabular-nums">
+              <span class="counter" data-target="3334">0</span>+
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium mt-2">Instagram Followers</div>
+          </div>
+          <div class="reveal reveal-delay-1 p-6 rounded-2xl bg-porcelain border border-hairline">
+            <div class="font-sans text-4xl sm:text-5xl lg:text-6xl font-medium text-forest tabular-nums">
+              <span class="counter" data-target="253">0</span>+
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium mt-2">Posts &amp; Rituals</div>
+          </div>
+          <div class="reveal reveal-delay-2 p-6 rounded-2xl bg-porcelain border border-hairline">
+            <div class="font-sans text-4xl sm:text-5xl lg:text-6xl font-medium text-forest tabular-nums">
+              <span class="counter" data-target="100">0</span>%
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium mt-2">Plant-Based Ingredients</div>
+          </div>
+          <div class="reveal reveal-delay-3 p-6 rounded-2xl bg-porcelain border border-hairline">
+            <div class="font-sans text-4xl sm:text-5xl lg:text-6xl font-medium text-forest tabular-nums">
+              <span class="counter" data-target="28">0</span>+
+            </div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-muted font-medium mt-2">States Pan-India Delivery</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COLLECTION SECTION -->
+    <section id="collection" class="py-20 sm:py-28 bg-pure">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Small-Batch Formulations</div>
+            <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink mt-2">The Botanical Collection</h2>
+            <p class="text-muted text-sm sm:text-base mt-3 max-w-xl">
+              Select any formulation below to inspect its full ingredient profile, skin/hair benefits, step-by-step ritual, and ordering details.
+            </p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="filter-pills" class="flex flex-wrap gap-2">
+            <button data-filter="All" onclick="setFilter('All')" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-forest text-pure transition">All</button>
+            <button data-filter="Skincare" onclick="setFilter('Skincare')" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-porcelain text-ink border border-hairline hover:border-forest transition">Skincare</button>
+            <button data-filter="Handmade Soaps" onclick="setFilter('Handmade Soaps')" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-porcelain text-ink border border-hairline hover:border-forest transition">Handmade Soaps</button>
+            <button data-filter="Body Care" onclick="setFilter('Body Care')" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-porcelain text-ink border border-hairline hover:border-forest transition">Body Care</button>
+            <button data-filter="Haircare" onclick="setFilter('Haircare')" class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-porcelain text-ink border border-hairline hover:border-forest transition">Haircare</button>
+          </div>
+        </div>
+
+        <!-- 6 Products Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- 3-STEP BOTANICAL RITUAL GUIDE -->
+    <section id="ritual" class="py-20 sm:py-28 bg-porcelain border-y border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+          <div class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Daily Cadence</div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink mt-2">The Three-Step Ritual</h2>
+          <p class="text-muted text-sm sm:text-base mt-3">
+            Designed to work in harmony with humid coastal mornings and restorative evenings—cleanse gently, soothe deeply, and seal in botanical hydration.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="reveal bg-pure rounded-3xl p-8 border border-hairline shadow-card">
+            <div class="font-sans text-xs uppercase tracking-[0.25em] text-gold font-semibold tabular-nums">01 &bull; Cleanse</div>
+            <h3 class="font-serif text-2xl text-ink mt-3">Purify Without Stripping</h3>
+            <p class="text-muted text-sm leading-relaxed mt-3">
+              Begin with cold-cured Manjistha &amp; Licorice or Cucumber Mint handmade soap to lift impurities while preserving your skin’s natural lipid barrier.
+            </p>
+          </div>
+          <div class="reveal reveal-delay-1 bg-pure rounded-3xl p-8 border border-hairline shadow-card">
+            <div class="font-sans text-xs uppercase tracking-[0.25em] text-gold font-semibold tabular-nums">02 &bull; Soothe &amp; Treat</div>
+            <h3 class="font-serif text-2xl text-ink mt-3">Targeted Botanical Actives</h3>
+            <p class="text-muted text-sm leading-relaxed mt-3">
+              Layer cooling Aloe Vera Gel after sun exposure, press Kumkumathi Serum onto damp skin for luminosity, and massage Rosemary &amp; Clove Oil into the scalp.
+            </p>
+          </div>
+          <div class="reveal reveal-delay-2 bg-pure rounded-3xl p-8 border border-hairline shadow-card">
+            <div class="font-sans text-xs uppercase tracking-[0.25em] text-gold font-semibold tabular-nums">03 &bull; Lock In</div>
+            <h3 class="font-serif text-2xl text-ink mt-3">Velvet Moisture Seal</h3>
+            <p class="text-muted text-sm leading-relaxed mt-3">
+              Finish body care with Shea Lavender Lotion (500ml) to cushion dry elbows, shins, and arms with lasting lavender-shea softness.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY SECTION -->
+    <section id="story" class="py-20 sm:py-28 bg-pure">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 clip-reveal">
+          <div class="relative rounded-3xl overflow-hidden border border-hairline shadow-lift aspect-[4/3]">
+            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1200&q=85" alt="Handmade Botanical Formulations" class="w-full h-full object-cover" />
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Our Chennai Story</div>
+          <h2 class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight">
+            Honest ingredients, blended in conscious batches.
+          </h2>
+          <p class="text-muted text-sm sm:text-base leading-relaxed">
+            Born in Chennai and shared with thousands of skincare lovers across India via <strong class="text-ink">@dhashanaturals2025</strong>, DHASHA NATURALS bridges traditional botanical wisdom with modern everyday comfort.
+          </p>
+          <p class="text-muted text-sm sm:text-base leading-relaxed">
+            Every soap bar is cured slowly, every oil infusion is steeped with care, and every order is confirmed personally via Instagram DM so you always know what touches your skin.
+          </p>
+          <div class="grid grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-porcelain border border-hairline">
+              <div class="font-serif text-lg text-ink">Zero Synthetics</div>
+              <div class="text-xs text-muted mt-1">No parabens, sulfates, or artificial dyes.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-porcelain border border-hairline">
+              <div class="font-serif text-lg text-ink">Pan-India Dispatch</div>
+              <div class="text-xs text-muted mt-1">Protective packaging from Chennai to all states.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTANICAL JOURNAL & FAQ -->
+    <section id="journal" class="py-20 sm:py-28 bg-porcelain border-t border-hairline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Journal Notes -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Botanical Care Notes</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Guides from the Studio</h2>
+          <div class="space-y-4">
+            <article class="p-6 rounded-2xl bg-pure border border-hairline">
+              <div class="text-[11px] uppercase tracking-[0.2em] text-forest font-semibold">Skincare</div>
+              <h3 class="font-serif text-xl text-ink mt-1">Why Damp Skin Matters Before Facial Oils</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">
+                Pressing 2–3 drops of Kumkumathi Serum onto slightly damp skin helps botanical lipids glide evenly and absorb comfortably without heaviness.
+              </p>
+            </article>
+            <article class="p-6 rounded-2xl bg-pure border border-hairline">
+              <div class="text-[11px] uppercase tracking-[0.2em] text-forest font-semibold">Haircare</div>
+              <h3 class="font-serif text-xl text-ink mt-1">Warm Rosemary &amp; Clove Scalp Massage</h3>
+              <p class="text-sm text-muted mt-2 leading-relaxed">
+                A five-minute fingertip massage before wash day supports circulation, eases tension, and leaves strands feeling nourished from root to tip.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- FAQ Accordion -->
+        <div class="lg:col-span-6 space-y-6 reveal reveal-delay-1">
+          <div class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Questions &amp; Care</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium text-ink">Frequently Asked</h2>
+          <div class="space-y-3" id="faq-list">
+            <div class="accordion-item open bg-pure rounded-2xl border border-hairline overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-medium text-ink text-sm sm:text-base">
+                <span>How do I place an order with DHASHA NATURALS?</span>
+                <span class="accordion-icon text-xl text-forest font-light">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="px-6 pb-5 text-sm text-muted leading-relaxed">
+                  Click any <strong>DM to Order</strong> button to copy a pre-filled message for <strong>@dhashanaturals2025</strong> and open Instagram directly. Our team confirms availability and dispatch details.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-pure rounded-2xl border border-hairline overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-medium text-ink text-sm sm:text-base">
+                <span>Are the formulas suitable for sensitive skin?</span>
+                <span class="accordion-icon text-xl text-forest font-light">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="px-6 pb-5 text-sm text-muted leading-relaxed">
+                  Yes, our products are crafted with plant-based ingredients and no harsh sulfates. We always recommend a quick 24-hour patch test on the inner wrist before full use.
+                </div>
+              </div>
+            </div>
+            <div class="accordion-item bg-pure rounded-2xl border border-hairline overflow-hidden">
+              <button onclick="toggleAccordion(this)" class="w-full px-6 py-4 text-left flex items-center justify-between font-medium text-ink text-sm sm:text-base">
+                <span>Do you ship across India from Chennai?</span>
+                <span class="accordion-icon text-xl text-forest font-light">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="px-6 pb-5 text-sm text-muted leading-relaxed">
+                  Yes! We ship Pan-India with protective cushioning so bottles, jars, and soap bars arrive safely.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================
+       VIEW 2: PRODUCT DETAILS PAGE
+       ======================== -->
+  <section id="detail-view" class="hidden view-animate pt-28 pb-24 bg-pure min-h-screen">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb / Back -->
+      <div class="flex items-center justify-between gap-4 pb-8 border-b border-hairline mb-10">
+        <button onclick="navigateHome()" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-medium text-forest hover:text-ink transition">
+          <span>&larr;</span> Back to Collection
+        </button>
+        <div id="detail-breadcrumb" class="text-xs text-muted uppercase tracking-[0.18em]"></div>
+      </div>
+
+      <!-- Product Main Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Gallery -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="relative rounded-3xl overflow-hidden bg-porcelain border border-hairline aspect-[4/5] shadow-soft">
+            <img id="detail-main-img" src="" alt="" class="w-full h-full object-cover transition-opacity duration-300" />
+          </div>
+          <div id="detail-thumbs" class="grid grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Editorial Info -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-forestSoft text-forest text-[11px] uppercase tracking-[0.2em] font-semibold">
+            <span id="detail-category"></span>
+            <span>&bull;</span>
+            <span id="detail-volume"></span>
+          </div>
+
+          <h1 id="detail-title" class="font-serif text-3xl sm:text-5xl font-medium text-ink leading-tight"></h1>
+          <p id="detail-subtitle" class="text-base sm:text-lg text-gold font-medium"></p>
+          <p id="detail-story" class="text-sm sm:text-base text-muted leading-relaxed"></p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button id="detail-dm-btn" class="flex-1 min-w-[220px] py-4 px-7 rounded-full bg-forest text-pure text-xs uppercase tracking-[0.2em] font-medium hover:bg-ink transition shadow-lift">
+              DM to Order on Instagram
+            </button>
+            <button id="detail-copy-btn" class="py-4 px-6 rounded-full bg-porcelain border border-hairline text-ink text-xs uppercase tracking-[0.18em] font-medium hover:border-forest transition">
+              Copy Enquiry
+            </button>
+          </div>
+
+          <!-- 6-Card Spec Grid -->
+          <div id="detail-specs" class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4"></div>
+
+          <!-- Tabs -->
+          <div class="pt-6 border-t border-hairline">
+            <div class="flex flex-wrap gap-2 mb-5" id="detail-tabs">
+              <button data-tab="benefits" onclick="switchDetailTab('benefits')" class="detail-tab px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-ink text-pure">Benefits</button>
+              <button data-tab="ingredients" onclick="switchDetailTab('ingredients')" class="detail-tab px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-porcelain text-ink border border-hairline">Ingredients</button>
+              <button data-tab="ritual" onclick="switchDetailTab('ritual')" class="detail-tab px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-porcelain text-ink border border-hairline">How to Use</button>
+            </div>
+            <div id="detail-tab-panel" class="p-6 rounded-2xl bg-porcelain border border-hairline text-sm text-charcoal leading-relaxed space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- You May Also Like -->
+      <div class="mt-20 pt-14 border-t border-hairline">
+        <h2 class="font-serif text-2xl sm:text-3xl font-medium text-ink mb-8">You May Also Like</h2>
+        <div id="related-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       FOOTER
+       ======================== -->
+  <footer class="bg-porcelain border-t border-hairline pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-12 border-b border-hairline">
+        <div class="flex items-center gap-4">
+          <svg viewBox="0 0 240 240" class="w-14 h-14 shrink-0" fill="none">
+            <circle cx="120" cy="120" r="108" stroke="#141A16" stroke-width="8" />
+            <g fill="#1F3D2B">
+              <path d="M120 42 C113 56 113 72 120 84 C127 72 127 56 120 42Z" />
+              <path d="M93 58 C95 72 103 82 115 88 C111 74 104 63 93 58Z" />
+              <path d="M147 58 C136 63 129 74 125 88 C137 82 145 72 147 58Z" />
+            </g>
+            <text x="118" y="138" text-anchor="middle" fill="#141A16" font-family="'Playfair Display', Georgia, serif" font-size="37" font-weight="600" letter-spacing="3.5">DHASHA</text>
+            <path d="M148 124 C156 122 162 117 166 109" stroke="#141A16" stroke-width="2" stroke-linecap="round" />
+            <path d="M166 109 C164 103 167 98 171 95 C172 101 170 106 166 109Z" fill="#1F3D2B" />
+            <text x="120" y="160" text-anchor="middle" fill="#141A16" font-family="'DM Sans', system-ui, sans-serif" font-size="11.5" font-weight="500" letter-spacing="4">NATURALS</text>
+          </svg>
+          <div>
+            <div class="font-serif text-2xl font-semibold tracking-[0.14em]">DHASHA NATURALS</div>
+            <div class="text-[10px] uppercase tracking-[0.28em] text-muted">Handmade Skincare &amp; Haircare</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="openDMModal('DHASHA NATURALS Collection')" class="px-6 py-3 rounded-full bg-forest text-pure text-xs uppercase tracking-[0.18em] font-medium hover:bg-ink transition">
+            Order via @dhashanaturals2025
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted">
+        <div>&copy; <span id="year"></span> DHASHA NATURALS. Crafted in Chennai, India.</div>
+        <div>100% Plant-Based &bull; Zero Prices Displayed &bull; DM to Order</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================
+       DM ENQUIRY MODAL
+       ======================== -->
+  <div id="dm-modal" class="fixed inset-0 z-[150] hidden items-center justify-center bg-ink/50 backdrop-blur-sm p-4">
+    <div class="bg-pure rounded-3xl max-w-md w-full p-7 border border-hairline shadow-lift space-y-5">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <div class="text-[10px] uppercase tracking-[0.24em] text-gold font-semibold">Instagram Direct Order</div>
+          <h3 id="dm-modal-title" class="font-serif text-2xl text-ink mt-1">DHASHA NATURALS</h3>
+        </div>
+        <button onclick="closeDMModal()" class="p-2 rounded-full hover:bg-porcelain text-muted" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="text-sm text-muted leading-relaxed">
+        Copy the message below and send it to <strong class="text-ink">@dhashanaturals2025</strong> on Instagram for availability and Pan-India shipping details.
+      </p>
+      <textarea id="dm-message-box" rows="4" class="w-full rounded-2xl bg-porcelain border border-hairline p-4 text-sm text-ink focus:outline-none focus:border-forest"></textarea>
+      <div class="flex gap-3">
+        <button onclick="copyDMMessage()" class="flex-1 py-3 rounded-full bg-forest text-pure text-xs uppercase tracking-[0.18em] font-medium hover:bg-ink transition">
+          Copy Message
+        </button>
+        <button onclick="closeDMModal()" class="px-5 py-3 rounded-full border border-hairline text-xs uppercase tracking-[0.18em] font-medium text-ink hover:bg-porcelain transition">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[200] px-5 py-3.5 rounded-full bg-ink text-pure text-xs tracking-wide shadow-lift"></div>
+
+  <script>
+    // 1. PRODUCT DATA (Zero prices/currency anywhere)
+    const PRODUCTS = [
+      {
+        id: 'kumkumathi-serum',
+        name: 'Kumkumathi Serum',
+        category: 'Skincare',
+        volume: '30 ml Dropper',
+        subtitle: 'Radiant Ayurvedic botanical elixir for uneven tone & dullness',
+        story: 'Infused in small batches to support a luminous, well-rested complexion. Designed to absorb smoothly without leaving a heavy film, making it ideal for evening nourishment and targeted glow rituals.',
+        images: [
+          'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1570194065650-d99fb4b38b15?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1000&q=85',
+        ],
+        specs: [
+          { label: 'Texture', value: 'Silky Oil' },
+          { label: 'Skin Type', value: 'All / Dull' },
+          { label: 'Best Time', value: 'PM Ritual' },
+          { label: 'Origin', value: 'Chennai' },
+          { label: 'Formulation', value: 'Plant-Based' },
+          { label: 'Finish', value: 'Dewy Glow' },
+        ],
+        benefits: [
+          'Helps visibly brighten tired, uneven-looking skin tone over consistent use.',
+          'Supports skin barrier comfort with nourishing botanical lipids.',
+          'Layers effortlessly under night creams or alone for a supple finish.',
+        ],
+        ingredients: [
+          'Saffron & Kumkumadi botanical infusion for radiance support.',
+          'Cold-pressed carrier oils selected for non-greasy absorption.',
+          'Antioxidant-rich plant extracts to calm environmental stress.',
+        ],
+        ritual: [
+          'Cleanse and pat face until lightly damp.',
+          'Dispense 2–3 drops into palms and warm gently.',
+          'Press across cheeks, forehead, and neck using upward strokes.',
+        ],
+      },
+      {
+        id: 'skin-brightening-soap',
+        name: 'Skin Brightening Soap',
+        category: 'Handmade Soaps',
+        volume: 'Manjistha & Licorice',
+        subtitle: 'Cold-cured herbal bar for clarity & balanced texture',
+        story: 'Hand-poured and cured slowly so the bar retains gentle cleansing properties. Formulated with Manjistha and Licorice root traditions to refresh skin without tight, chalky dryness.',
+        images: [
+          'https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1607006344380-b6775a0824a7?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1000&q=85',
+        ],
+        specs: [
+          { label: 'Process', value: 'Cold-Cured' },
+          { label: 'Focus', value: 'Clarity' },
+          { label: 'Use Area', value: 'Face & Body' },
+          { label: 'Lather', value: 'Creamy' },
+          { label: 'Sulfates', value: 'None' },
+          { label: 'Batch', value: 'Handmade' },
+        ],
+        benefits: [
+          'Gently clears surface buildup and excess sebum.',
+          'Helps maintain an even, refreshed skin appearance.',
+          'Keeps the bar on a draining dish extends longevity.',
+        ],
+        ingredients: [
+          'Manjistha root extract prized in Ayurvedic clarity rituals.',
+          'Licorice root botanicals for soothing tone balance.',
+          'Saponified plant oils and natural glycerin.',
+        ],
+        ritual: [
+          'Work up a rich lather between wet hands or a soft cloth.',
+          'Massage gently for 30–45 seconds, avoiding the eye contour.',
+          'Rinse thoroughly with lukewarm water and follow with hydration.',
+        ],
+      },
+      {
+        id: 'aloe-vera-gel',
+        name: 'Aloe Vera Gel',
+        category: 'Skincare',
+        volume: '50 g Jar',
+        subtitle: 'Cooling soothing gel for calm, hydrated skin',
+        story: 'A multi-tasking botanical staple crafted for warm climates and post-sun recovery. Lightweight and fast-absorbing, it calms tightness and pairs seamlessly with serums or everyday routines.',
+        images: [
+          'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1000&q=85',
+        ],
+        specs: [
+          { label: 'Volume', value: '50 g' },
+          { label: 'Texture', value: 'Cooling Gel' },
+          { label: 'Climate', value: 'Humid / Warm' },
+          { label: 'Residue', value: 'Zero Stick' },
+          { label: 'Use', value: 'AM & PM' },
+          { label: 'Patch Test', value: 'Recommended' },
+        ],
+        benefits: [
+          'Delivers immediate cooling relief after sun exposure or threading.',
+          'Hydrates without clogging pores or weighing down skin.',
+          'Doubles as a lightweight soothing mask layer.',
+        ],
+        ingredients: [
+          'Aloe barbadensis leaf juice for moisture replenishment.',
+          'Humectant botanical base for fresh bounce.',
+          'Gentle conditioning agents for everyday comfort.',
+        ],
+        ritual: [
+          'Scoop a pea-to-coin sized amount with clean fingers.',
+          'Smooth evenly across face, neck, or dry patches.',
+          'Allow to sink in before applying sunscreen or moisturizer.',
+        ],
+      },
+      {
+        id: 'cucumber-mint-soap',
+        name: 'Cucumber Mint Soap',
+        category: 'Handmade Soaps',
+        volume: 'Refreshing Bar',
+        subtitle: 'Crisp botanical bar for hot, humid days',
+        story: 'Inspired by cool morning breezes, this marbled botanical soap pairs crisp cucumber freshness with an invigorating hint of mint for an energizing shower experience.',
+        images: [
+          'https://images.unsplash.com/photo-1607006344380-b6775a0824a7?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1600857062241-98e5dba7f214?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1000&q=85',
+        ],
+        specs: [
+          { label: 'Scent', value: 'Crisp Mint' },
+          { label: 'Feel', value: 'Cooling' },
+          { label: 'Best For', value: 'Post-Workout' },
+          { label: 'Craft', value: 'Small-Batch' },
+          { label: 'Drying', value: 'Balanced' },
+          { label: 'Shipping', value: 'Pan-India' },
+        ],
+        benefits: [
+          'Refreshes sweaty or congested skin after commutes and workouts.',
+          'Leaves a clean, crisp botanical aroma without heavy perfume.',
+          'Crafted to rinse clean with minimal residue.',
+        ],
+        ingredients: [
+          'Cucumber-inspired soothing botanical extracts.',
+          'Mint leaf freshness for an uplifting shower.',
+          'Plant-derived cleansing base.',
+        ],
+        ritual: [
+          'Lather over damp skin during your morning or post-gym shower.',
+          'Focus on shoulders, back, and areas prone to buildup.',
+          'Rinse clean and store dry between uses.',
+        ],
+      },
+      {
+        id: 'shea-lavender-lotion',
+        name: 'Shea Lavender Lotion',
+        category: 'Body Care',
+        volume: '500 ml Bottle',
+        subtitle: 'Generous calming body lotion with shea & lavender',
+        story: 'A generous 500 ml daily companion formulated to comfort dry arms, legs, and elbows. Combines shea richness with a serene lavender profile suited for winding down at night.',
+        images: [
+          'https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1596755389378-c31d21fd1273?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1000&q=85',
+        ],
+        specs: [
+          { label: 'Volume', value: '500 ml' },
+          { label: 'Hero Butter', value: 'Shea' },
+          { label: 'Note', value: 'Lavender' },
+          { label: 'Absorption', value: 'Velvet' },
+          { label: 'Ideal For', value: 'Dry Skin' },
+          { label: 'Format', value: 'Family Size' },
+        ],
+        benefits: [
+          'Softens rough patches on knees, heels, and elbows.',
+          'Supports long-lasting hydration without greasy transfer.',
+          'Creates a calm, spa-like wind-down before sleep.',
+        ],
+        ingredients: [
+          'Shea butter for deep, cushioning moisture.',
+          'Lavender botanical notes for relaxation.',
+          'Emollient plant oils for smooth spreadability.',
+        ],
+        ritual: [
+          'Apply generously right after bathing while skin retains moisture.',
+          'Massage in circular motions until absorbed.',
+          'Reapply on hands and shins whenever needed.',
+        ],
+      },
+      {
+        id: 'rosemary-clove-oil',
+        name: 'Rosemary & Clove Hair Growth Oil',
+        category: 'Haircare',
+        volume: '100 ml Bottle',
+        subtitle: 'Herbal scalp oil for strength, shine & root care',
+        story: 'Blended for weekly oiling rituals that honor traditional haircare. Rosemary and clove botanicals pair with nourishing oils to condition dry scalps and support healthier-looking lengths.',
+        images: [
+          'https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?auto=format&fit=crop&w=1000&q=85',
+          'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=1000&q=85',
+        ],
+        specs: [
+          { label: 'Volume', value: '100 ml' },
+          { label: 'Focus', value: 'Scalp & Root' },
+          { label: 'Frequency', value: '2–3x / Week' },
+          { label: 'Botanicals', value: 'Rosemary/Clove' },
+          { label: 'Hair Type', value: 'All Textures' },
+          { label: 'Craft', value: 'Handmade' },
+        ],
+        benefits: [
+          'Conditions dry scalps and reduces mid-length frizz.',
+          'Pairs with fingertip massage to encourage a lively scalp feel.',
+          'Leaves hair softer and more manageable after cleansing.',
+        ],
+        ingredients: [
+          'Rosemary botanical infusion for scalp vitality.',
+          'Clove extract for warming herbal balance.',
+          'Nourishing base oils for split-end comfort.',
+        ],
+        ritual: [
+          'Part dry hair and apply oil directly along the scalp.',
+          'Massage gently for 5 minutes; lightly coat ends.',
+          'Leave for 1+ hour (or overnight) and wash with mild cleanser.',
+        ],
+      },
+    ];
+
+    let activeFilter = 'All';
+    let currentDetailProduct = null;
+    let currentDetailTab = 'benefits';
+    let countersStarted = false;
+
+    // 2. PRELOADER & INITIAL ENTRANCE
+    window.addEventListener('load', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      renderCollectionGrid();
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        if (preloader) preloader.classList.add('done');
+        document.body.classList.add('loaded');
+        observeReveals();
+      }, 1750);
+    });
+
+    // 3. SCROLL PROGRESS, NAVBAR & PARALLAX
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      const bar = document.getElementById('scroll-progress');
+      if (bar) bar.style.width = `${pct}%`;
+
+      const nav = document.getElementById('navbar');
+      if (nav) {
+        if (window.scrollY > 24) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+      }
+
+      const heroParallax = document.getElementById('hero-parallax');
+      if (heroParallax && window.innerWidth >= 1024) {
+        const offset = Math.min(window.scrollY * 0.08, 42);
+        heroParallax.style.transform = `translateY(${-offset}px)`;
+      }
+    }, { passive: true });
+
+    // 4. INTERSECTION OBSERVER FOR REVEALS & COUNTERS
+    function observeReveals() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            if (entry.target.closest('#stats-band') && !countersStarted) {
+              countersStarted = true;
+              animateCounters();
+            }
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+      document.querySelectorAll('.reveal, .clip-reveal').forEach((el) => observer.observe(el));
+    }
+
+    function animateCounters() {
+      document.querySelectorAll('.counter').forEach((el) => {
+        const target = parseInt(el.getAttribute('data-target'), 10) || 0;
+        const duration = 1500;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(target * eased).toLocaleString('en-IN');
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // 5. NAVIGATION & FILTERING
+    function navigateHome() {
+      document.getElementById('detail-view').classList.add('hidden');
+      const home = document.getElementById('home-view');
+      home.classList.remove('hidden');
+      home.classList.remove('view-animate');
+      void home.offsetWidth;
+      home.classList.add('view-animate');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      observeReveals();
+    }
+
+    function scrollToSection(id) {
+      const isDetailOpen = !document.getElementById('detail-view').classList.contains('hidden');
+      if (isDetailOpen) {
+        navigateHome();
+        setTimeout(() => {
+          const el = document.getElementById(id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 250);
+      } else {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function toggleMobileMenu() {
+      const drawer = document.getElementById('mobile-drawer');
+      if (drawer) drawer.classList.toggle('hidden');
+    }
+
+    function setFilter(category) {
+      activeFilter = category;
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-filter') === category;
+        btn.className = active
+          ? 'filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-forest text-pure transition'
+          : 'filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-porcelain text-ink border border-hairline hover:border-forest transition';
+      });
+      renderCollectionGrid(category);
+    }
+
+    // 6. COLLECTION GRID
+    function renderCollectionGrid(filter = activeFilter) {
+      const grid = document.getElementById('product-grid');
+      if (!grid) return;
+      const filtered = filter === 'All' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map((p, idx) => `
+        <article class="product-card reveal rounded-3xl overflow-hidden flex flex-col cursor-pointer group"
+                 style="transition-delay: ${Math.min(idx * 90, 450)}ms;"
+                 onclick="openProductDetail('${p.id}')">
+          <div class="relative aspect-[4/5] overflow-hidden bg-porcelain">
+            <img src="${p.images[0]}" alt="${p.name}" class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="px-3 py-1 rounded-full bg-pure/90 backdrop-blur-md text-[10px] uppercase tracking-[0.2em] text-forest font-semibold shadow-card">
+                ${p.category}
+              </span>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-pure">
+              <span class="font-medium">${p.volume}</span>
+              <span class="px-3 py-1 rounded-full bg-pure text-ink font-semibold text-[10px] uppercase tracking-wider group-hover:bg-forest group-hover:text-pure transition">
+                View Details
+              </span>
+            </div>
+          </div>
+          <div class="p-6 flex flex-col justify-between flex-1 space-y-3">
+            <div>
+              <h3 class="font-serif text-2xl font-medium text-ink group-hover:text-forest transition-colors leading-snug">
+                ${p.name}
+              </h3>
+              <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+                ${p.subtitle}
+              </p>
+            </div>
+            <div class="pt-4 border-t border-hairline flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-forest font-semibold">
+              <span>DM to Order</span>
+              <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      observeReveals();
+    }
+
+    // 7. PRODUCT DETAILS VIEW
+    function openProductDetail(id) {
+      const product = PRODUCTS.find(p => p.id === id) || PRODUCTS[0];
+      currentDetailProduct = product;
+      currentDetailTab = 'benefits';
+
+      document.getElementById('home-view').classList.add('hidden');
+      const detail = document.getElementById('detail-view');
+      detail.classList.remove('hidden');
+      detail.classList.remove('view-animate');
+      void detail.offsetWidth;
+      detail.classList.add('view-animate');
+
+      document.getElementById('detail-breadcrumb').textContent = `${product.category} / ${product.name}`;
+      document.getElementById('detail-category').textContent = product.category;
+      document.getElementById('detail-volume').textContent = product.volume;
+      document.getElementById('detail-title').textContent = product.name;
+      document.getElementById('detail-subtitle').textContent = product.subtitle;
+      document.getElementById('detail-story').textContent = product.story;
+
+      const mainImg = document.getElementById('detail-main-img');
+      mainImg.src = product.images[0];
+      mainImg.alt = product.name;
+
+      const thumbs = document.getElementById('detail-thumbs');
+      thumbs.innerHTML = product.images.map((src, i) => `
+        <button onclick="selectDetailImage('${src}', this)" class="detail-thumb rounded-2xl overflow-hidden border-2 ${i === 0 ? 'border-forest' : 'border-hairline'} aspect-square bg-porcelain">
+          <img src="${src}" alt="${product.name} view ${i + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+
+      document.getElementById('detail-specs').innerHTML = product.specs.map(s => `
+        <div class="p-3.5 rounded-2xl bg-porcelain border border-hairline">
+          <div class="text-[10px] uppercase tracking-[0.18em] text-muted">${s.label}</div>
+          <div class="text-sm font-semibold text-ink mt-0.5">${s.value}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('detail-dm-btn').onclick = () => openDMModal(product.name);
+      document.getElementById('detail-copy-btn').onclick = () => {
+        copyText(`Hi @dhashanaturals2025, I would like to know more about ${product.name} (${product.volume}).`);
+        showToast('Enquiry copied for @dhashanaturals2025');
+      };
+
+      switchDetailTab('benefits');
+      renderRelatedProducts(product.id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectDetailImage(src, btn) {
+      const mainImg = document.getElementById('detail-main-img');
+      mainImg.style.opacity = '0.35';
+      setTimeout(() => {
+        mainImg.src = src;
+        mainImg.style.opacity = '1';
+      }, 140);
+      document.querySelectorAll('.detail-thumb').forEach(el => {
+        el.classList.remove('border-forest');
+        el.classList.add('border-hairline');
+      });
+      if (btn) {
+        btn.classList.remove('border-hairline');
+        btn.classList.add('border-forest');
+      }
+    }
+
+    function switchDetailTab(tab) {
+      currentDetailTab = tab;
+      document.querySelectorAll('.detail-tab').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tab;
+        btn.className = active
+          ? 'detail-tab px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-ink text-pure'
+          : 'detail-tab px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-medium bg-porcelain text-ink border border-hairline';
+      });
+      const panel = document.getElementById('detail-tab-panel');
+      if (!currentDetailProduct || !panel) return;
+      const items = currentDetailProduct[tab] || [];
+      panel.innerHTML = `<ul class="space-y-2.5 list-disc pl-5">${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
+    }
+
+    function renderRelatedProducts(currentId) {
+      const related = PRODUCTS.filter(p => p.id !== currentId).slice(0, 3);
+      document.getElementById('related-grid').innerHTML = related.map(p => `
+        <article onclick="openProductDetail('${p.id}')" class="product-card rounded-3xl overflow-hidden cursor-pointer group">
+          <div class="aspect-[4/3] overflow-hidden bg-porcelain">
+            <img src="${p.images[0]}" alt="${p.name}" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-5">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-gold font-semibold">${p.category}</div>
+            <h3 class="font-serif text-xl text-ink mt-1 group-hover:text-forest transition">${p.name}</h3>
+            <div class="text-xs text-muted mt-1">${p.volume}</div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 8. ACCORDION & DM MODAL
+    function toggleAccordion(btn) {
+      const item = btn.closest('.accordion-item');
+      if (item) item.classList.toggle('open');
+    }
+
+    function openDMModal(productName) {
+      document.getElementById('dm-modal-title').textContent = productName;
+      document.getElementById('dm-message-box').value = `Hi @dhashanaturals2025! I'd like to enquire about ${productName} and Pan-India delivery details.`;
+      const modal = document.getElementById('dm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDMModal() {
+      const modal = document.getElementById('dm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyDMMessage() {
+      const box = document.getElementById('dm-message-box');
+      if (!box) return;
+      copyText(box.value);
+      showToast('Copied! Paste in DM to @dhashanaturals2025');
+    }
+
+    function copyText(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {
+        // Fallback silent
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+  </script>
+</body>
+</html>
